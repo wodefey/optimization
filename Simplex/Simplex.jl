@@ -115,7 +115,7 @@ function simplex!(model::SimplexModel; verbose=false, max_iterations=100)
         if isempty(ratios)
             solving = false
             model.termination_status = UNBOUNDED
-            break
+            return
         end
         step, lbv_idx = findmin(ratios)
         lbv = model.basic_vars[lbv_idx]

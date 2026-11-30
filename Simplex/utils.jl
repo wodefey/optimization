@@ -17,6 +17,13 @@ function verify(lm::LinearModel)
     if isempty(lm.objective)
         throw(LinearModelError("No objective specified in the linear model."))
     end
+
+    dim = length(lm.objective)
+    for (k, con) in enumerate(lm.constraints)
+        if length(con.lhs) != dim
+            throw(LinearModelError("Constraint $k has a different dimension than the objective."))
+        end
+    end
 end
 
 # In this version, we assume:

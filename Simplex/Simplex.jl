@@ -3,7 +3,17 @@ include("types.jl")
 include("utils.jl")
 
 function optimize(lm::LinearModel; verbose=false, max_iterations=100)
-    verify(lm)
+    try
+        verify(lm)
+    catch e
+        if isa(e, LinearModelError)
+            printstyled("Error verifying linear model\n", color=:red, bold=true)
+            println("Error details: ", e.msg)
+            return
+        else
+            rethrow(e)
+        end
+    end
 
     sm = build_simplex_model(lm)
     simplex!(sm; verbose=verbose, max_iterations=max_iterations)

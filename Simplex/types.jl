@@ -2,10 +2,14 @@
 @enum TerminationStatus PENDING SOLVING OPTIMAL UNBOUNDED INFEASIBLE MAX_ITERATIONS_REACHED
 @enum ConstraintSense EQ LE GE
 Base.@kwdef mutable struct Constraint
+    name::Union{Symbol, Nothing} = nothing
     lhs::Vector{Float64} = Float64[]
-    sense::ConstraintSense = EQ
+    sense::ConstraintSense = LE
     rhs::Float64 = 0.0
 end
+
+Constraint(lhs::Vector{Float64}, sense::ConstraintSense, rhs::Float64) =
+    Constraint(nothing, lhs, sense, rhs)
 
 Base.@kwdef mutable struct LinearModel
     goal::OptimizationGoal = MINIMIZE
@@ -18,6 +22,7 @@ Base.@kwdef mutable struct SimplexModel
     c::Vector{Float64} = Float64[]
     A::Matrix{Float64} = Matrix{Float64}(undef, 0, 0)
     b::Vector{Float64} = Float64[]
+    names::Vector{Symbol} = Symbol[]
     basic_vars::Vector{Int} = Int[]
     non_basic_vars::Vector{Int} = Int[]
     slack_vars::Vector{Int} = Int[]

@@ -42,6 +42,12 @@ function build_simplex_model(lm::LinearModel; basic_vars=Int[])
      for (k, con) in enumerate(lm.constraints)
         sm.A[k, :] = con.lhs
         sm.b[k] = con.rhs
+
+        if isnothing(con.name)
+            push!(sm.names, Symbol("con$(lpad(k, 2, '0'))"))
+        else
+            push!(sm.names, con.name)
+        end
      end
 
     sm.two_phase = false

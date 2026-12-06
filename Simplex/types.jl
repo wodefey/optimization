@@ -22,7 +22,7 @@ Base.@kwdef mutable struct SimplexModel
     c::Vector{Float64} = Float64[]
     A::Matrix{Float64} = Matrix{Float64}(undef, 0, 0)
     b::Vector{Float64} = Float64[]
-    names::Vector{Symbol} = Symbol[]
+    constraint_names::Vector{Symbol} = Symbol[]
     basic_vars::Vector{Int} = Int[]
     non_basic_vars::Vector{Int} = Int[]
     slack_vars::Vector{Int} = Int[]

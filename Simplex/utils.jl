@@ -44,9 +44,9 @@ function build_simplex_model(lm::LinearModel; basic_vars=Int[])
         sm.b[k] = con.rhs
 
         if isnothing(con.name)
-            push!(sm.names, Symbol("con$(lpad(k, 2, '0'))"))
+            push!(sm.constraint_names, Symbol("con$(lpad(k, 2, '0'))"))
         else
-            push!(sm.names, con.name)
+            push!(sm.constraint_names, con.name)
         end
      end
 

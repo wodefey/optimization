@@ -135,7 +135,13 @@ function Base.show(io::IO, ::MIME"text/plain", m::SimplexModel)
         
         print(io, "  ")
         printstyled(io, lpad(string(field), 18), color=:yellow, bold=true)
-        println(io, " : ", val)
+        if field == :solution
+            println(io, " : ", round.(val, digits=2))
+        elseif field == :objective_value
+            println(io, " : ", round(val, digits=2))
+        else
+            println(io, " : ", val)
+        end
     end
 end
 

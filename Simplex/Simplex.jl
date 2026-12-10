@@ -91,7 +91,7 @@ function simplex!(model::SimplexModel; verbose=false, max_iterations=100)
 
         if ebv == 0
             solving = false
-            model.objective_value = round(model.c ⋅ model.solution, digits=2)
+            model.objective_value = model.c ⋅ model.solution
             if model.two_phase && (abs(model.objective_value) > 0.0001)
                 model.termination_status = INFEASIBLE
                 if verbose
@@ -146,13 +146,13 @@ function simplex!(model::SimplexModel; verbose=false, max_iterations=100)
         model.non_basic_vars[ebv_idx] = lbv
         sort!(model.non_basic_vars)
         model.solution = x1
-        model.objective_value = round(model.c ⋅ model.solution, digits=2)
+        model.objective_value = model.c ⋅ model.solution
         push!(model.progress, model.objective_value)
         if verbose
             println("\tUpdated solution x: ", model.solution)
             println("\tUpdated basic variables: ", model.basic_vars)
             println("\tUpdated non-basic variables: ", model.non_basic_vars)
-            println("\tUpdated objective value c * x: ", model.objective_value)
+            println("\tUpdated objective value c * x: ", round(model.objective_value, digits=2))
             println()
         end
     end

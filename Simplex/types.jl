@@ -1,6 +1,6 @@
 @enum OptimizationGoal MINIMIZE MAXIMIZE
 @enum TerminationStatus PENDING SOLVING OPTIMAL UNBOUNDED INFEASIBLE MAX_ITERATIONS_REACHED
-@enum ConstraintSense EQ LE GE
+@enum ConstraintSense EQ LE GE URS
 Base.@kwdef mutable struct Constraint
     name::Union{Symbol, Nothing} = nothing
     lhs::Vector{Float64} = Float64[]

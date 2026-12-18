@@ -117,6 +117,11 @@ function MOI.get(model::Optimizer, param::MOI.RawOptimizerAttribute)
     end
 end
 
+MOI.supports_incremental_interface(::Optimizer) = true
+
+function MOI.copy_to(dest::Optimizer, src::MOI.ModelLike)
+    return MOI.Utilities.default_copy_to(dest, src)
+end
 # ------------------------------------------------------------------
 # Variables & Constraints
 # ------------------------------------------------------------------
@@ -206,7 +211,7 @@ function MOI.optimize!(model::Optimizer)
     end
 
     lm = LinearModel()
-    lm.goal = (model.objective_sense == MOI.MAXIMIZE) ? MAXIMIZE : MINIMIZE
+    lm.goal = (model.objective_sense == MOI.MAX_SENSE) ? MAXIMIZE : MINIMIZE
 
     # Build objective vector
     c = zeros(Float64, model.num_variables)
